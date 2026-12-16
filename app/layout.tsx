@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Press_Start_2P, JetBrains_Mono, Courier_Prime } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
+import { SessionProvider } from "./lib/session";
 
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
@@ -21,7 +25,7 @@ const courierPrime = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: "Arcade Vault",
+  title: { default: "Arcade Vault", template: "%s · Arcade Vault" },
   description: "Juega y compite por el puntaje más alto.",
 };
 
@@ -34,7 +38,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <div className="av-bg" />
         <div className="av-noise" />
-        <div id="app-root">{children}</div>
+        <SessionProvider>
+          <div id="app-root">
+            {/* usePathname puede suspender en rutas dinámicas con cacheComponents */}
+            <Suspense fallback={null}>
+              <Nav />
+            </Suspense>
+            <main className="av-main">{children}</main>
+            <Footer />
+          </div>
+        </SessionProvider>
       </body>
     </html>
   );
