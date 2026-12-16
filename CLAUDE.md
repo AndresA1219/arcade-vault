@@ -6,12 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Arcade Vault: an online platform to play games and compete for the highest score. The project is at an early stage (still the Create Next App scaffold: `app/page.tsx`, default metadata). The README (in Spanish) states it follows Spec Driven Design, using the `/spec` and `/spec-impl` workflow from the `Klerith/fernando-skills` skills (`npx skills@latest add Klerith/fernando-skills`).
 
-## Commands
+# Skills
+Usa siempre el /frontend-design para diseñar interfaz de usuario
 
-- `npm run dev` — dev server (http://localhost:3000)
-- `npm run build` / `npm run start` — production build / serve
-- `npm run lint` — ESLint (flat config in `eslint.config.mjs`, uses `eslint-config-next`)
-- No test runner is configured.
 
 ## Stack and gotchas
 
