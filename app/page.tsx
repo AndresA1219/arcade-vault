@@ -3,6 +3,7 @@ import Link from "next/link";
 import FeatureIcon from "./components/home/FeatureIcon";
 import FloatingSilhouettes from "./components/home/FloatingSilhouettes";
 import MiniCard from "./components/home/MiniCard";
+import RevealOnScroll from "./components/home/RevealOnScroll";
 import { GAMES } from "./data/games";
 import {
   FAQS,
@@ -215,6 +216,8 @@ export default function HomePage() {
         </Link>
         <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
       </section>
+
+      <RevealOnScroll />
     </div>
   );
 }
