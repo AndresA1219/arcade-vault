@@ -40,6 +40,7 @@ La fuente de verdad del Home está **dentro de `nav (1).jsx`**:
   - `/juegos/[id]/jugar` → `/games/[id]/jugar`
 - Navegación: link `Inicio` (escritorio y panel móvil), `Biblioteca` apuntando a `/games` y estados activos actualizados.
 - Enlaces internos existentes actualizados a las rutas nuevas.
+- `proxy.ts` para que los juegos inexistentes respondan 404.
 - Datos fijos de la landing en `app/data/home.ts`.
 - Estilos del Home copiados a `app/globals.css`.
 - Aparición de secciones al hacer scroll, respetando `prefers-reduced-motion`.
@@ -101,6 +102,7 @@ Cada paso deja la app compilando y navegable. Antes de escribir código de Next.
    - Detalle: `JUGAR AHORA` a `/games/[id]/jugar`; `VOLVER AL VAULT` a `/games`.
    - `HallOfFame.tsx`: `VOLVER A LA BIBLIOTECA` a `/games`.
    - `AuthForm.tsx`: tras entrar o jugar como invitado, ir a `/games` (como el template).
+   - `proxy.ts` (nuevo): responder 404 a los `id` de juego que no estén en `GAMES`.
 
    Verificación: `npm run build` pasa y el flujo biblioteca → detalle → jugar → volver funciona.
 3. **Navegación.** En `Nav.tsx`, añadir `Inicio` (`/`, activo solo en `/`) antes de `Biblioteca`, en escritorio y panel móvil. `Biblioteca` apunta a `/games` y queda activa en todo lo que empiece por `/games`. El logo sigue yendo a `/`. Verificación: el estado activo es correcto en cada ruta.
@@ -144,6 +146,7 @@ Cada paso deja la app compilando y navegable. Antes de escribir código de Next.
 
 - **Sí:** el Home es la landing en `/`; la Biblioteca pasa a `/games`.
 - **Sí:** detalle y reproductor se mueven a `/games/[id]` y `/games/[id]/jugar`, para no mezclar dos prefijos. El segmento `jugar` no cambia.
+- **Sí:** el 404 de juegos inexistentes se resuelve en `proxy.ts`. Con `cacheComponents`, `notFound()` en la página llega cuando el 200 ya se envió.
 - **No:** redirecciones desde `/juegos/...`; la app es un MVP sin URLs publicadas.
 - **Sí:** tras la autenticación se va a `/games`, como en el template. Cambia el criterio de la SPEC 01 que redirigía a `/`.
 - **Sí:** datos fijos en `app/data/home.ts`, reemplazables por consultas. Descartado: derivarlos de `seededScores`, porque cambiaría nombres y cifras del diseño.
