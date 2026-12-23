@@ -11,7 +11,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   // Biblioteca queda activa también en detalle y reproductor.
-  const libraryActive = pathname === "/" || pathname.startsWith("/juegos");
+  const homeActive = pathname === "/";
+  const libraryActive = pathname.startsWith("/games");
   const hallActive = pathname.startsWith("/salon");
   const authActive = pathname.startsWith("/auth");
   const close = () => setOpen(false);
@@ -26,7 +27,10 @@ export default function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={libraryActive ? "active" : ""}>
+          <Link href="/" className={homeActive ? "active" : ""}>
+            Inicio
+          </Link>
+          <Link href="/games" className={libraryActive ? "active" : ""}>
             Biblioteca
           </Link>
           <Link href="/salon" className={hallActive ? "active" : ""}>
@@ -69,6 +73,13 @@ export default function Nav() {
         </div>
         <Link
           href="/"
+          className={homeActive ? "active" : ""}
+          onClick={close}
+        >
+          Inicio
+        </Link>
+        <Link
+          href="/games"
           className={libraryActive ? "active" : ""}
           onClick={close}
         >
