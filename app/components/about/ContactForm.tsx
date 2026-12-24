@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { sendContactMessage } from "@/app/about/actions";
+import { CONTACT_LIMITS, type ContactInput } from "@/app/about/contact";
 
-const EMPTY = { name: "", email: "", msg: "" };
+const EMPTY: ContactInput = { name: "", email: "", msg: "", website: "" };
+
+type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
-  const [sent, setSent] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
   const [shake, setShake] = useState(false);
 
   useEffect(() => {
@@ -15,32 +19,42 @@ export default function ContactForm() {
     return () => clearTimeout(timer);
   }, [shake]);
 
-  // Envío simulado: todavía no sale ningún correo.
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     if (!form.name.trim() || !form.email.trim() || !form.msg.trim()) {
       setShake(true);
       return;
     }
-    setSent(form.name.trim());
+    setStatus("sending");
+    try {
+      const { ok } = await sendContactMessage(form);
+      setStatus(ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const reset = () => {
-    setSent(null);
+    setStatus("idle");
     setForm(EMPTY);
   };
+
+  const sending = status === "sending";
+  const failed = status === "error";
 
   return (
     <form
       className={"contact-form" + (shake ? " shake" : "")}
       onSubmit={submit}
     >
-      {sent === null ? (
+      {status === "idle" || sending ? (
         <>
           <div className="field">
             <label htmlFor="contact-name">NOMBRE</label>
             <input
               id="contact-name"
+              maxLength={CONTACT_LIMITS.name}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="px_kai"
@@ -51,6 +65,7 @@ export default function ContactForm() {
             <input
               id="contact-email"
               type="email"
+              maxLength={CONTACT_LIMITS.email}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder="jugador@vault.gg"
@@ -61,21 +76,36 @@ export default function ContactForm() {
             <textarea
               id="contact-msg"
               rows={5}
+              maxLength={CONTACT_LIMITS.msg}
               value={form.msg}
               onChange={(e) => setForm({ ...form, msg: e.target.value })}
               placeholder="Cuéntanos qué tienes en mente…"
             />
           </div>
+          {/* Honeypot: fuera de pantalla, solo lo rellenan los bots. */}
+          <input
+            name="website"
+            className="hp-field"
+            value={form.website}
+            onChange={(e) => setForm({ ...form, website: e.target.value })}
+            tabIndex={-1}
+            aria-hidden="true"
+            autoComplete="off"
+          />
           <button
             className="btn xl press"
             type="submit"
             style={{ width: "100%" }}
+            disabled={sending}
           >
-            ▶ ENVIAR MENSAJE
+            {sending ? "ENVIANDO…" : "▶ ENVIAR MENSAJE"}
           </button>
         </>
       ) : (
-        <div className="terminal-success">
+        <div
+          className={"terminal-success" + (failed ? " terminal-error" : "")}
+          role={failed ? "alert" : "status"}
+        >
           <div className="term-bar">
             <span className="dot r"></span>
             <span className="dot y"></span>
@@ -87,16 +117,31 @@ export default function ContactForm() {
               <span className="prompt">vault@arcade:~$</span> ./send_message
               --to=team
             </div>
-            <div className="line dim">[OK] Conectando con servidor…</div>
-            <div className="line dim">[OK] Validando contenido…</div>
-            <div className="line dim">[OK] Transmitiendo paquete…</div>
-            <div className="line success">
-              &gt; MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS,{" "}
-              {sent.toUpperCase()}.<span className="caret">_</span>
-            </div>
+            {failed ? (
+              <div className="line success">
+                &gt; [ERROR] NO SE PUDO ENVIAR EL MENSAJE. INTÉNTALO DE NUEVO.
+                <span className="caret">_</span>
+              </div>
+            ) : (
+              <>
+                <div className="line dim">[OK] Conectando con servidor…</div>
+                <div className="line dim">[OK] Validando contenido…</div>
+                <div className="line dim">[OK] Transmitiendo paquete…</div>
+                <div className="line success">
+                  &gt; MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS,{" "}
+                  {form.name.trim().toUpperCase()}.
+                  <span className="caret">_</span>
+                </div>
+              </>
+            )}
             <div style={{ marginTop: 18 }}>
-              <button className="btn ghost" type="button" onClick={reset}>
-                ENVIAR OTRO MENSAJE
+              {/* REINTENTAR vuelve al formulario sin borrar lo escrito. */}
+              <button
+                className="btn ghost"
+                type="button"
+                onClick={failed ? () => setStatus("idle") : reset}
+              >
+                {failed ? "REINTENTAR" : "ENVIAR OTRO MENSAJE"}
               </button>
             </div>
           </div>

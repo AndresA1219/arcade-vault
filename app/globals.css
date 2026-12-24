@@ -1155,6 +1155,13 @@ a { color: inherit; text-decoration: none; }
 .term-body .success { margin-top: 12px; color: var(--green); text-shadow: 0 0 6px rgba(0,255,136,0.45); font-weight: 700; white-space: pre-wrap; }
 .term-body .caret { animation: blink 1s steps(1) infinite; }
 
+/* Estados que el template no tiene: enviando, error y honeypot. */
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+.terminal-error { border-color: #ff5f56; box-shadow: 0 0 22px rgba(255,95,86,0.25); }
+.terminal-error .term-body .line { color: #ff5f56; }
+.terminal-error .term-body .success { text-shadow: 0 0 6px rgba(255,95,86,0.45); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 /* ===== ACTIVITY (leaderboard + ticker) ===== */
 .activity-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
 @media (max-width: 900px) { .activity-grid { grid-template-columns: 1fr; } }
