@@ -3,12 +3,11 @@
 import { useEffect } from "react";
 
 // Las clases se ponen desde el cliente: sin JavaScript, las secciones se ven.
-export default function RevealOnScroll() {
+// `selector` elige qué secciones de la página se revelan.
+export default function RevealOnScroll({ selector }: { selector: string }) {
   // Con cacheComponents la página puede quedar oculta y el efecto repetirse.
   useEffect(() => {
-    const sections = document.querySelectorAll(
-      ".home > section:not(.home-hero)",
-    );
+    const sections = document.querySelectorAll(selector);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -24,7 +23,7 @@ export default function RevealOnScroll() {
       observer.observe(section);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [selector]);
 
   return null;
 }

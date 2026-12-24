@@ -217,7 +217,7 @@ export default function HomePage() {
         <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
       </section>
 
-      <RevealOnScroll />
+      <RevealOnScroll selector=".home > section:not(.home-hero)" />
     </div>
   );
 }

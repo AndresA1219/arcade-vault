@@ -14,6 +14,7 @@ export default function Nav() {
   const homeActive = pathname === "/";
   const libraryActive = pathname.startsWith("/games");
   const hallActive = pathname.startsWith("/salon");
+  const aboutActive = pathname.startsWith("/about");
   const authActive = pathname.startsWith("/auth");
   const close = () => setOpen(false);
 
@@ -35,6 +36,9 @@ export default function Nav() {
           </Link>
           <Link href="/salon" className={hallActive ? "active" : ""}>
             Salón de la Fama
+          </Link>
+          <Link href="/about" className={aboutActive ? "active" : ""}>
+            Acerca de
           </Link>
         </div>
         <div className="spacer"></div>
@@ -91,6 +95,13 @@ export default function Nav() {
           onClick={close}
         >
           Salón de la Fama
+        </Link>
+        <Link
+          href="/about"
+          className={aboutActive ? "active" : ""}
+          onClick={close}
+        >
+          Acerca de
         </Link>
         <Link
           href="/auth"
