@@ -3,6 +3,7 @@ import ContactForm from "../components/about/ContactForm";
 import HighlightIcon, {
   type HighlightKind,
 } from "../components/about/HighlightIcon";
+import RevealOnScroll from "../components/home/RevealOnScroll";
 
 export const metadata: Metadata = { title: "Acerca de" };
 
@@ -81,6 +82,8 @@ export default function AboutPage() {
           <ContactForm />
         </div>
       </section>
+
+      <RevealOnScroll selector=".about > .about-divider, .about > .about-contact" />
     </div>
   );
 }

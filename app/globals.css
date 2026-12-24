@@ -1266,7 +1266,12 @@ a { color: inherit; text-decoration: none; }
   .home .btn.pulse,
   .home-silos .silo,
   .hero-scroll .arrow,
-  .live-led span { animation: none; }
+  .live-led span,
+  .about.fade-in,
+  .div-pixels span,
+  .term-body .caret,
+  .contact-form.shake { animation: none; }
+  .highlight { transition: none; }
   .tick-row { animation: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .av-bg::before { animation: none; }
