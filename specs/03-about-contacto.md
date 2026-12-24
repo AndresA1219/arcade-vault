@@ -1,6 +1,6 @@
 # SPEC 03 — Acerca de y formulario de contacto
 
-> **Status:** aprobado 
+> **Status:** implementado  
 > **Depends on:** SPEC 02
 > **Date:** 2026-12-24
 > **Objective:** Añadir la pantalla "Acerca de" en `/about`, idéntica al template `references/templates/home-about/`, con un formulario de contacto que envía el mensaje al equipo por correo usando Resend.
