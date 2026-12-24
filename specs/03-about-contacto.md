@@ -31,7 +31,7 @@ Como los nombres de `references/templates/home-about/` están cruzados (ver SPEC
 - Link "Acerca de" en el nav (escritorio y panel móvil).
 - Estilos de "Acerca de" en `app/globals.css`.
 - Revelado al hacer scroll y movimiento reducido, como en la landing.
-- `.env.example` con las variables necesarias.
+- `.env.template` con las variables necesarias.
 
 **Out of scope (para futuras specs):**
 
@@ -96,7 +96,7 @@ Cada paso deja la app compilando y navegable. Antes de escribir código de Next.
    Verificación: comparar `/about` con el HTML standalone abierto en el navegador.
 4. **Nav.** En `Nav.tsx`, añadir `Acerca de` después de `Salón de la Fama`, en escritorio y panel móvil, activo en `/about`. Verificación: el estado activo es correcto en cada ruta.
 5. **Revelado y movimiento reducido.** Generalizar `RevealOnScroll.tsx` (hoy solo busca secciones de `.home`) y usarlo en `/about` para el divisor y la sección de contacto. Ampliar el bloque `prefers-reduced-motion` con las animaciones de `/about` (píxeles del divisor, cursor, sacudida, transiciones de los destacados y entrada de la página). Verificación: la landing sigue revelando sus secciones; probar `/about` con y sin la preferencia.
-6. **Server Action.** Instalar `resend`. Crear `app/about/contact.ts`, `app/about/actions.ts` y `.env.example`, y añadir `!.env.example` a `.gitignore` (hoy `.env*` lo ignoraría). La acción:
+6. **Server Action.** Instalar `resend`. Crear `app/about/contact.ts`, `app/about/actions.ts` y `.env.template`, que `.gitignore` exceptúa de `.env*` con `!.env.template`. La acción:
    - Devuelve `{ ok: true }` sin enviar si `website` tiene contenido.
    - Recorta los campos y devuelve `{ ok: false }` si falta alguno, el correo no tiene formato válido o se supera un límite.
    - Devuelve `{ ok: false }` y registra la causa en el servidor si faltan las variables o si Resend responde con `error`.
@@ -151,7 +151,7 @@ Cada paso deja la app compilando y navegable. Antes de escribir código de Next.
 
 | Riesgo | Mitigación |
 | --- | --- |
-| Con `onboarding@resend.dev`, Resend rechaza destinatarios distintos del correo de la cuenta | Documentarlo en `.env.example`; el rechazo se ve como terminal roja y queda registrado en el servidor. |
+| Con `onboarding@resend.dev`, Resend rechaza destinatarios distintos del correo de la cuenta | Documentarlo en `.env.template`; el rechazo se ve como terminal roja y queda registrado en el servidor. |
 | El honeypot no frena envíos manuales ni bots específicos, que pueden agotar la cuota de Resend | Se asume para el MVP; el límite de envíos va en otra spec. |
 | El SDK de Resend devuelve `error` sin lanzar excepción y se mostraría un éxito falso | La acción comprueba `error` y además captura excepciones. |
 | El autocompletado rellena el honeypot y un mensaje real se descarta en silencio | `autoComplete="off"` y campo fuera del orden de tabulación. |
